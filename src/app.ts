@@ -1,5 +1,6 @@
 // src/app.ts
 import Fastify from "fastify";
+import cors from "@fastify/cors";
 import routes from "./routes";
 import { env } from "./config/env";
 import { prismaDisconnect } from "./config/prisma";
@@ -14,52 +15,40 @@ app.addHook("onClose", async () => {
   await prismaDisconnect();
 });
 
-// Origens permitidas
-const ALLOWED_ORIGINS = [
+const normalizeOrigin = (origin: string): string => origin.trim().replace(/\/+$/, "");
+
+const configuredOrigins = env.CORS_ORIGIN.split(",").map(normalizeOrigin);
+const allowAnyOrigin = configuredOrigins.includes("*");
+const allowedOrigins = new Set([
+  "https://controlefin.jardsonflorentino.com.br",
   "http://localhost:5173",
   "https://controleja-interface.vercel.app",
   "https://controleja.jardsonflorentino.com.br",
-];
+  ...configuredOrigins.filter((origin) => origin && origin !== "*"),
+].map(normalizeOrigin));
 
-// Hook global: log + CORS + tratar OPTIONS
-app.addHook("onRequest", (request, reply, done) => {
-  const origin = request.headers.origin as string | undefined;
+app.register(cors, {
+  origin: (origin, callback) => {
+    if (!origin) {
+      callback(null, false);
+      return;
+    }
 
-  console.log(
-    "[REQ]",
-    request.method,
-    request.url,
-    "origin=",
-    origin,
-  );
-
-  // Se a origem é permitida, já seta os headers básicos de CORS
-  if (origin && ALLOWED_ORIGINS.includes(origin)) {
-    reply.header("Access-Control-Allow-Origin", origin);
-    reply.header("Vary", "Origin");
-    reply.header("Access-Control-Allow-Credentials", "true");
-  }
-
-  // Tratar preflight CORS aqui mesmo
-  if (request.method === "OPTIONS") {
-    reply
-      .header(
-        "Access-Control-Allow-Methods",
-        "GET,POST,PUT,DELETE,PATCH,OPTIONS",
-      )
-      .header(
-        "Access-Control-Allow-Headers",
-        "Content-Type, Authorization",
-      )
-      .status(204)
-      .send();
-    return; // IMPORTANTE: não seguir para rotas / middlewares
-  }
-
-  done();
+    callback(
+      null,
+      allowAnyOrigin || allowedOrigins.has(normalizeOrigin(origin)),
+    );
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
+  optionsSuccessStatus: 204,
 });
 
-// (se quiser, pode manter o authMiddlewares como preHandler nas rotas protegidas)
+app.addHook("onRequest", (request, _reply, done) => {
+  console.log("[REQ]", request.method, request.url, "origin=", request.headers.origin);
+  done();
+});
 
 // Rotas com prefixo /api
 app.register(routes, { prefix: "/api" });
