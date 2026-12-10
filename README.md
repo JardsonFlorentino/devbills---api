@@ -57,7 +57,7 @@ As rotas abaixo usam o token Firebase no cabeçalho `Authorization: Bearer <toke
 | `PATCH /api/credit-cards/:id/pay-invoice` | Recebe `{ month, year }`, dá baixa nas pendências da fatura com vencimento no mês UTC e retorna `{ count }`. |
 | `PATCH /api/transactions/:id/pay` | Dá baixa em uma despesa pendente e retorna a transação atualizada. |
 
-O cadastro de cartão recebe `name`, `lastDigits` (string com três dígitos), `limit` positivo, `closingDay` e `dueDay` inteiros de 1 a 31, e `color`.
+O cadastro e a edição de cartão recebem `name`, `brand` (`visa`, `mastercard`, `elo`, `amex`, `hipercard` ou `other`, com padrão `visa`), `lastDigits` (string com quatro dígitos), `limit` positivo, `closingDay` e `dueDay` inteiros de 1 a 31, e `color`.
 
 O cadastro e a edição também aceitam `availableLimit`. Quando enviado, o uso inicial é recalculado a partir do limite total, do disponível informado e das despesas pendentes. Na edição, omitir `availableLimit` preserva o uso inicial gravado.
 

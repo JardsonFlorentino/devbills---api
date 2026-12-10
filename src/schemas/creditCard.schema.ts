@@ -3,7 +3,8 @@ import { paymentAccountSchema } from "./bankAccount.schema";
 
 export const creditCardSchema = z.object({
   name: z.string().trim().min(1),
-  lastDigits: z.string().regex(/^\d{3}$/, "Informe os 3 últimos dígitos"),
+  brand: z.enum(["visa", "mastercard", "elo", "amex", "hipercard", "other"]).default("visa"),
+  lastDigits: z.string().regex(/^\d{4}$/, "Informe os 4 últimos dígitos do cartão"),
   limit: z.number().positive(),
   availableLimit: z.number().optional(),
   closingDay: z.number().int().min(1).max(31),

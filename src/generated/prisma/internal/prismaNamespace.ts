@@ -764,6 +764,7 @@ export type BankAccountScalarFieldEnum = (typeof BankAccountScalarFieldEnum)[key
 export const CreditCardScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  brand: 'brand',
   lastDigits: 'lastDigits',
   limit: 'limit',
   initialUsedLimit: 'initialUsedLimit',

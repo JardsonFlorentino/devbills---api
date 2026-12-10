@@ -57,7 +57,8 @@ model BankAccount {
 model CreditCard {
   id               String        @id @default(uuid())
   name             String
-  lastDigits       String        @db.VarChar(3)
+  brand            String        @default("visa") @db.VarChar(20)
+  lastDigits       String        @db.VarChar(4)
   limit            Float
   initialUsedLimit Float         @default(0)
   closingDay       Int

@@ -40,7 +40,7 @@ export const getTransactions = async (
       include: {
          bankAccount: { select: accountSelect },
          destinationBankAccount: { select: accountSelect },
-         creditCard: { select: { id: true, name: true, lastDigits: true, color: true } },
+         creditCard: { select: { id: true, name: true, brand: true, lastDigits: true, color: true } },
          category: {
           select: {
             color: true,

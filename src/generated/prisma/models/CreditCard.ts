@@ -42,6 +42,7 @@ export type CreditCardSumAggregateOutputType = {
 export type CreditCardMinAggregateOutputType = {
   id: string | null
   name: string | null
+  brand: string | null
   lastDigits: string | null
   limit: number | null
   initialUsedLimit: number | null
@@ -56,6 +57,7 @@ export type CreditCardMinAggregateOutputType = {
 export type CreditCardMaxAggregateOutputType = {
   id: string | null
   name: string | null
+  brand: string | null
   lastDigits: string | null
   limit: number | null
   initialUsedLimit: number | null
@@ -70,6 +72,7 @@ export type CreditCardMaxAggregateOutputType = {
 export type CreditCardCountAggregateOutputType = {
   id: number
   name: number
+  brand: number
   lastDigits: number
   limit: number
   initialUsedLimit: number
@@ -100,6 +103,7 @@ export type CreditCardSumAggregateInputType = {
 export type CreditCardMinAggregateInputType = {
   id?: true
   name?: true
+  brand?: true
   lastDigits?: true
   limit?: true
   initialUsedLimit?: true
@@ -114,6 +118,7 @@ export type CreditCardMinAggregateInputType = {
 export type CreditCardMaxAggregateInputType = {
   id?: true
   name?: true
+  brand?: true
   lastDigits?: true
   limit?: true
   initialUsedLimit?: true
@@ -128,6 +133,7 @@ export type CreditCardMaxAggregateInputType = {
 export type CreditCardCountAggregateInputType = {
   id?: true
   name?: true
+  brand?: true
   lastDigits?: true
   limit?: true
   initialUsedLimit?: true
@@ -229,6 +235,7 @@ export type CreditCardGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type CreditCardGroupByOutputType = {
   id: string
   name: string
+  brand: string
   lastDigits: string
   limit: number
   initialUsedLimit: number
@@ -266,6 +273,7 @@ export type CreditCardWhereInput = {
   NOT?: Prisma.CreditCardWhereInput | Prisma.CreditCardWhereInput[]
   id?: Prisma.StringFilter<"CreditCard"> | string
   name?: Prisma.StringFilter<"CreditCard"> | string
+  brand?: Prisma.StringFilter<"CreditCard"> | string
   lastDigits?: Prisma.StringFilter<"CreditCard"> | string
   limit?: Prisma.FloatFilter<"CreditCard"> | number
   initialUsedLimit?: Prisma.FloatFilter<"CreditCard"> | number
@@ -281,6 +289,7 @@ export type CreditCardWhereInput = {
 export type CreditCardOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  brand?: Prisma.SortOrder
   lastDigits?: Prisma.SortOrder
   limit?: Prisma.SortOrder
   initialUsedLimit?: Prisma.SortOrder
@@ -299,6 +308,7 @@ export type CreditCardWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CreditCardWhereInput[]
   NOT?: Prisma.CreditCardWhereInput | Prisma.CreditCardWhereInput[]
   name?: Prisma.StringFilter<"CreditCard"> | string
+  brand?: Prisma.StringFilter<"CreditCard"> | string
   lastDigits?: Prisma.StringFilter<"CreditCard"> | string
   limit?: Prisma.FloatFilter<"CreditCard"> | number
   initialUsedLimit?: Prisma.FloatFilter<"CreditCard"> | number
@@ -314,6 +324,7 @@ export type CreditCardWhereUniqueInput = Prisma.AtLeast<{
 export type CreditCardOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  brand?: Prisma.SortOrder
   lastDigits?: Prisma.SortOrder
   limit?: Prisma.SortOrder
   initialUsedLimit?: Prisma.SortOrder
@@ -336,6 +347,7 @@ export type CreditCardScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CreditCardScalarWhereWithAggregatesInput | Prisma.CreditCardScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"CreditCard"> | string
   name?: Prisma.StringWithAggregatesFilter<"CreditCard"> | string
+  brand?: Prisma.StringWithAggregatesFilter<"CreditCard"> | string
   lastDigits?: Prisma.StringWithAggregatesFilter<"CreditCard"> | string
   limit?: Prisma.FloatWithAggregatesFilter<"CreditCard"> | number
   initialUsedLimit?: Prisma.FloatWithAggregatesFilter<"CreditCard"> | number
@@ -350,6 +362,7 @@ export type CreditCardScalarWhereWithAggregatesInput = {
 export type CreditCardCreateInput = {
   id?: string
   name: string
+  brand?: string
   lastDigits: string
   limit: number
   initialUsedLimit?: number
@@ -365,6 +378,7 @@ export type CreditCardCreateInput = {
 export type CreditCardUncheckedCreateInput = {
   id?: string
   name: string
+  brand?: string
   lastDigits: string
   limit: number
   initialUsedLimit?: number
@@ -380,6 +394,7 @@ export type CreditCardUncheckedCreateInput = {
 export type CreditCardUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.StringFieldUpdateOperationsInput | string
   lastDigits?: Prisma.StringFieldUpdateOperationsInput | string
   limit?: Prisma.FloatFieldUpdateOperationsInput | number
   initialUsedLimit?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -395,6 +410,7 @@ export type CreditCardUpdateInput = {
 export type CreditCardUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.StringFieldUpdateOperationsInput | string
   lastDigits?: Prisma.StringFieldUpdateOperationsInput | string
   limit?: Prisma.FloatFieldUpdateOperationsInput | number
   initialUsedLimit?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -410,6 +426,7 @@ export type CreditCardUncheckedUpdateInput = {
 export type CreditCardCreateManyInput = {
   id?: string
   name: string
+  brand?: string
   lastDigits: string
   limit: number
   initialUsedLimit?: number
@@ -424,6 +441,7 @@ export type CreditCardCreateManyInput = {
 export type CreditCardUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.StringFieldUpdateOperationsInput | string
   lastDigits?: Prisma.StringFieldUpdateOperationsInput | string
   limit?: Prisma.FloatFieldUpdateOperationsInput | number
   initialUsedLimit?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -438,6 +456,7 @@ export type CreditCardUpdateManyMutationInput = {
 export type CreditCardUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.StringFieldUpdateOperationsInput | string
   lastDigits?: Prisma.StringFieldUpdateOperationsInput | string
   limit?: Prisma.FloatFieldUpdateOperationsInput | number
   initialUsedLimit?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -452,6 +471,7 @@ export type CreditCardUncheckedUpdateManyInput = {
 export type CreditCardCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  brand?: Prisma.SortOrder
   lastDigits?: Prisma.SortOrder
   limit?: Prisma.SortOrder
   initialUsedLimit?: Prisma.SortOrder
@@ -473,6 +493,7 @@ export type CreditCardAvgOrderByAggregateInput = {
 export type CreditCardMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  brand?: Prisma.SortOrder
   lastDigits?: Prisma.SortOrder
   limit?: Prisma.SortOrder
   initialUsedLimit?: Prisma.SortOrder
@@ -487,6 +508,7 @@ export type CreditCardMaxOrderByAggregateInput = {
 export type CreditCardMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  brand?: Prisma.SortOrder
   lastDigits?: Prisma.SortOrder
   limit?: Prisma.SortOrder
   initialUsedLimit?: Prisma.SortOrder
@@ -537,6 +559,7 @@ export type CreditCardUpdateOneWithoutTransactionsNestedInput = {
 export type CreditCardCreateWithoutTransactionsInput = {
   id?: string
   name: string
+  brand?: string
   lastDigits: string
   limit: number
   initialUsedLimit?: number
@@ -551,6 +574,7 @@ export type CreditCardCreateWithoutTransactionsInput = {
 export type CreditCardUncheckedCreateWithoutTransactionsInput = {
   id?: string
   name: string
+  brand?: string
   lastDigits: string
   limit: number
   initialUsedLimit?: number
@@ -581,6 +605,7 @@ export type CreditCardUpdateToOneWithWhereWithoutTransactionsInput = {
 export type CreditCardUpdateWithoutTransactionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.StringFieldUpdateOperationsInput | string
   lastDigits?: Prisma.StringFieldUpdateOperationsInput | string
   limit?: Prisma.FloatFieldUpdateOperationsInput | number
   initialUsedLimit?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -595,6 +620,7 @@ export type CreditCardUpdateWithoutTransactionsInput = {
 export type CreditCardUncheckedUpdateWithoutTransactionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.StringFieldUpdateOperationsInput | string
   lastDigits?: Prisma.StringFieldUpdateOperationsInput | string
   limit?: Prisma.FloatFieldUpdateOperationsInput | number
   initialUsedLimit?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -640,6 +666,7 @@ export type CreditCardCountOutputTypeCountTransactionsArgs<ExtArgs extends runti
 export type CreditCardSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  brand?: boolean
   lastDigits?: boolean
   limit?: boolean
   initialUsedLimit?: boolean
@@ -656,6 +683,7 @@ export type CreditCardSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type CreditCardSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  brand?: boolean
   lastDigits?: boolean
   limit?: boolean
   initialUsedLimit?: boolean
@@ -670,6 +698,7 @@ export type CreditCardSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type CreditCardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  brand?: boolean
   lastDigits?: boolean
   limit?: boolean
   initialUsedLimit?: boolean
@@ -684,6 +713,7 @@ export type CreditCardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type CreditCardSelectScalar = {
   id?: boolean
   name?: boolean
+  brand?: boolean
   lastDigits?: boolean
   limit?: boolean
   initialUsedLimit?: boolean
@@ -695,7 +725,7 @@ export type CreditCardSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CreditCardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "lastDigits" | "limit" | "initialUsedLimit" | "closingDay" | "dueDay" | "color" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["creditCard"]>
+export type CreditCardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "brand" | "lastDigits" | "limit" | "initialUsedLimit" | "closingDay" | "dueDay" | "color" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["creditCard"]>
 export type CreditCardInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | Prisma.CreditCard$transactionsArgs<ExtArgs>
   _count?: boolean | Prisma.CreditCardCountOutputTypeDefaultArgs<ExtArgs>
@@ -711,6 +741,7 @@ export type $CreditCardPayload<ExtArgs extends runtime.Types.Extensions.Internal
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
+    brand: string
     lastDigits: string
     limit: number
     initialUsedLimit: number
@@ -1146,6 +1177,7 @@ export interface Prisma__CreditCardClient<T, Null = never, ExtArgs extends runti
 export interface CreditCardFieldRefs {
   readonly id: Prisma.FieldRef<"CreditCard", 'String'>
   readonly name: Prisma.FieldRef<"CreditCard", 'String'>
+  readonly brand: Prisma.FieldRef<"CreditCard", 'String'>
   readonly lastDigits: Prisma.FieldRef<"CreditCard", 'String'>
   readonly limit: Prisma.FieldRef<"CreditCard", 'Float'>
   readonly initialUsedLimit: Prisma.FieldRef<"CreditCard", 'Float'>
