@@ -1,6 +1,8 @@
 import type { FastifyInstance } from "fastify";
 import categoryRoutes from "./category.routes";
 import transactionRoutes from "./transaction.routes";
+import creditCardRoutes from "./creditCard.routes";
+import bankAccountRoutes from "./bankAccount.routes";
 
 async function routes(fastify: FastifyInstance): Promise<void> {
 
@@ -13,6 +15,8 @@ async function routes(fastify: FastifyInstance): Promise<void> {
 
     fastify.register(categoryRoutes, { prefix: '/categories' });
     fastify.register(transactionRoutes, { prefix: '/transactions' });
+    fastify.register(creditCardRoutes, { prefix: '/credit-cards' });
+    fastify.register(bankAccountRoutes, { prefix: '/bank-accounts' });
 
 }
 

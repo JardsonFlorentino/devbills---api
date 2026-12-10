@@ -1,17 +1,13 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
-import type { GetTransactionsQuery } from "../../schemas/transaction.schema";
-import { TransactionFilter } from "../../types/transaction.types";
-import dayjs from "dayjs";
+import { getTransactionsSchema } from "../../schemas/transaction.schema";
 import prisma from "../../config/prisma";
-import utc from "dayjs/plugin/utc";
-
-dayjs.extend(utc);
+import { transactionDateRange, utcMonth } from "../../services/transactionDates";
 
 
 
 
 export const getTransactions = async (
-    request: FastifyRequest<{Querystring: GetTransactionsQuery}>, 
+    request: FastifyRequest,
     reply: FastifyReply,
 ): Promise<void> => {
     const userId = request.userId; // This should come from authenticated user context
@@ -21,29 +17,30 @@ export const getTransactions = async (
     return;
   }
 
-  const { month, year, type, categoryId } = request.query;
-
-  const filters: TransactionFilter = { userId };
-
-  if (month && year) {
-    const startDate = dayjs.utc(`${year}-${month}-01`).startOf('month').toDate();
-    const endDate = dayjs.utc(startDate).endOf('month').toDate();
-    filters.date = { gte: startDate, lte: endDate };
+  const query = getTransactionsSchema.safeParse(request.query);
+  if (!query.success) {
+    reply.status(400).send({ error: query.error.issues[0].message });
+    return;
   }
-
-  if (type) {
-    filters.type = type as any;
-  }
-
-  if (categoryId) {
-    filters.categoryId = categoryId;
-  }
+  const { month, year, bankAccountId, ...filters } = query.data;
+  const start = month && year ? utcMonth(year, month) : undefined;
+  const accountSelect = { id: true, name: true, type: true, color: true } as const;
 
   try {
     const transactions = await prisma.transaction.findMany({
-      where: filters,
+      where: {
+        userId,
+        ...filters,
+        AND: [
+          ...(start ? [transactionDateRange({ gte: start.toDate(), lt: start.add(1, "month").toDate() })] : []),
+          ...(bankAccountId ? [{ OR: [{ bankAccountId }, { destinationBankAccountId: bankAccountId }] }] : []),
+        ],
+      },
       orderBy: { date: 'desc' },
       include: {
+         bankAccount: { select: accountSelect },
+         destinationBankAccount: { select: accountSelect },
+         creditCard: { select: { id: true, name: true, lastDigits: true, color: true } },
          category: {
           select: {
             color: true,

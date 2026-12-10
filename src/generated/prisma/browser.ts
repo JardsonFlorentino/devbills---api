@@ -17,6 +17,16 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
+ * Model BankAccount
+ * 
+ */
+export type BankAccount = Prisma.BankAccountModel
+/**
+ * Model CreditCard
+ * 
+ */
+export type CreditCard = Prisma.CreditCardModel
+/**
  * Model Category
  * 
  */

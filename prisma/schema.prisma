@@ -19,6 +19,58 @@ enum TransactionType {
   income
 }
 
+enum PaymentMethod {
+  cash
+  pix
+  debit
+  credit_card
+  boleto
+}
+
+enum TransactionStatus {
+  paid
+  pending
+}
+
+enum BankAccountType {
+  checking
+  savings
+  wallet
+  investment
+}
+
+model BankAccount {
+  id                String          @id @default(uuid())
+  name              String
+  type              BankAccountType @default(checking)
+  initialBalance    Float           @default(0)
+  color             String
+  userId            String
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  transactions      Transaction[]   @relation("SourceBankAccount")
+  incomingTransfers Transaction[]   @relation("DestinationBankAccount")
+
+  @@index([userId])
+}
+
+model CreditCard {
+  id               String        @id @default(uuid())
+  name             String
+  lastDigits       String        @db.VarChar(3)
+  limit            Float
+  initialUsedLimit Float         @default(0)
+  closingDay       Int
+  dueDay           Int
+  color            String
+  userId           String
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  transactions     Transaction[]
+
+  @@index([userId])
+}
+
 model Category {
   id        String          @id @default(uuid())
   name      String
@@ -45,6 +97,27 @@ model Transaction {
   categoryId String
   category   Category @relation(fields: [categoryId], references: [id])
 
+  paymentMethod      PaymentMethod     @default(pix)
+  status             TransactionStatus @default(paid)
+  dueDate            DateTime?
+  paidAt             DateTime?
+  installments       Int               @default(1)
+  currentInstallment Int               @default(1)
+  installmentGroupId String?
+  creditCardId       String?
+  creditCard         CreditCard?       @relation(fields: [creditCardId], references: [id], onDelete: SetNull)
+
+  bankAccountId            String?
+  bankAccount              BankAccount? @relation("SourceBankAccount", fields: [bankAccountId], references: [id], onDelete: SetNull)
+  destinationBankAccountId String?
+  destinationBankAccount   BankAccount? @relation("DestinationBankAccount", fields: [destinationBankAccountId], references: [id], onDelete: SetNull)
+  isTransfer               Boolean      @default(false)
+
   @@index([userId, date])
   @@index([userId, date, categoryId])
+  @@index([userId, dueDate])
+  @@index([userId, status, dueDate])
+  @@index([creditCardId, dueDate])
+  @@index([bankAccountId])
+  @@index([destinationBankAccountId])
 }

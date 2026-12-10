@@ -27,10 +27,14 @@ export type AggregateTransaction = {
 
 export type TransactionAvgAggregateOutputType = {
   amount: number | null
+  installments: number | null
+  currentInstallment: number | null
 }
 
 export type TransactionSumAggregateOutputType = {
   amount: number | null
+  installments: number | null
+  currentInstallment: number | null
 }
 
 export type TransactionMinAggregateOutputType = {
@@ -43,6 +47,17 @@ export type TransactionMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   categoryId: string | null
+  paymentMethod: $Enums.PaymentMethod | null
+  status: $Enums.TransactionStatus | null
+  dueDate: Date | null
+  paidAt: Date | null
+  installments: number | null
+  currentInstallment: number | null
+  installmentGroupId: string | null
+  creditCardId: string | null
+  bankAccountId: string | null
+  destinationBankAccountId: string | null
+  isTransfer: boolean | null
 }
 
 export type TransactionMaxAggregateOutputType = {
@@ -55,6 +70,17 @@ export type TransactionMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   categoryId: string | null
+  paymentMethod: $Enums.PaymentMethod | null
+  status: $Enums.TransactionStatus | null
+  dueDate: Date | null
+  paidAt: Date | null
+  installments: number | null
+  currentInstallment: number | null
+  installmentGroupId: string | null
+  creditCardId: string | null
+  bankAccountId: string | null
+  destinationBankAccountId: string | null
+  isTransfer: boolean | null
 }
 
 export type TransactionCountAggregateOutputType = {
@@ -67,16 +93,31 @@ export type TransactionCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   categoryId: number
+  paymentMethod: number
+  status: number
+  dueDate: number
+  paidAt: number
+  installments: number
+  currentInstallment: number
+  installmentGroupId: number
+  creditCardId: number
+  bankAccountId: number
+  destinationBankAccountId: number
+  isTransfer: number
   _all: number
 }
 
 
 export type TransactionAvgAggregateInputType = {
   amount?: true
+  installments?: true
+  currentInstallment?: true
 }
 
 export type TransactionSumAggregateInputType = {
   amount?: true
+  installments?: true
+  currentInstallment?: true
 }
 
 export type TransactionMinAggregateInputType = {
@@ -89,6 +130,17 @@ export type TransactionMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   categoryId?: true
+  paymentMethod?: true
+  status?: true
+  dueDate?: true
+  paidAt?: true
+  installments?: true
+  currentInstallment?: true
+  installmentGroupId?: true
+  creditCardId?: true
+  bankAccountId?: true
+  destinationBankAccountId?: true
+  isTransfer?: true
 }
 
 export type TransactionMaxAggregateInputType = {
@@ -101,6 +153,17 @@ export type TransactionMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   categoryId?: true
+  paymentMethod?: true
+  status?: true
+  dueDate?: true
+  paidAt?: true
+  installments?: true
+  currentInstallment?: true
+  installmentGroupId?: true
+  creditCardId?: true
+  bankAccountId?: true
+  destinationBankAccountId?: true
+  isTransfer?: true
 }
 
 export type TransactionCountAggregateInputType = {
@@ -113,6 +176,17 @@ export type TransactionCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   categoryId?: true
+  paymentMethod?: true
+  status?: true
+  dueDate?: true
+  paidAt?: true
+  installments?: true
+  currentInstallment?: true
+  installmentGroupId?: true
+  creditCardId?: true
+  bankAccountId?: true
+  destinationBankAccountId?: true
+  isTransfer?: true
   _all?: true
 }
 
@@ -212,6 +286,17 @@ export type TransactionGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   categoryId: string
+  paymentMethod: $Enums.PaymentMethod
+  status: $Enums.TransactionStatus
+  dueDate: Date | null
+  paidAt: Date | null
+  installments: number
+  currentInstallment: number
+  installmentGroupId: string | null
+  creditCardId: string | null
+  bankAccountId: string | null
+  destinationBankAccountId: string | null
+  isTransfer: boolean
   _count: TransactionCountAggregateOutputType | null
   _avg: TransactionAvgAggregateOutputType | null
   _sum: TransactionSumAggregateOutputType | null
@@ -247,7 +332,21 @@ export type TransactionWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
   categoryId?: Prisma.StringFilter<"Transaction"> | string
+  paymentMethod?: Prisma.EnumPaymentMethodFilter<"Transaction"> | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
+  dueDate?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  installments?: Prisma.IntFilter<"Transaction"> | number
+  currentInstallment?: Prisma.IntFilter<"Transaction"> | number
+  installmentGroupId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  creditCardId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  bankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  destinationBankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  isTransfer?: Prisma.BoolFilter<"Transaction"> | boolean
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  creditCard?: Prisma.XOR<Prisma.CreditCardNullableScalarRelationFilter, Prisma.CreditCardWhereInput> | null
+  bankAccount?: Prisma.XOR<Prisma.BankAccountNullableScalarRelationFilter, Prisma.BankAccountWhereInput> | null
+  destinationBankAccount?: Prisma.XOR<Prisma.BankAccountNullableScalarRelationFilter, Prisma.BankAccountWhereInput> | null
 }
 
 export type TransactionOrderByWithRelationInput = {
@@ -260,7 +359,21 @@ export type TransactionOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  paymentMethod?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  installments?: Prisma.SortOrder
+  currentInstallment?: Prisma.SortOrder
+  installmentGroupId?: Prisma.SortOrderInput | Prisma.SortOrder
+  creditCardId?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  destinationBankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isTransfer?: Prisma.SortOrder
   category?: Prisma.CategoryOrderByWithRelationInput
+  creditCard?: Prisma.CreditCardOrderByWithRelationInput
+  bankAccount?: Prisma.BankAccountOrderByWithRelationInput
+  destinationBankAccount?: Prisma.BankAccountOrderByWithRelationInput
 }
 
 export type TransactionWhereUniqueInput = Prisma.AtLeast<{
@@ -276,7 +389,21 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
   categoryId?: Prisma.StringFilter<"Transaction"> | string
+  paymentMethod?: Prisma.EnumPaymentMethodFilter<"Transaction"> | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
+  dueDate?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  installments?: Prisma.IntFilter<"Transaction"> | number
+  currentInstallment?: Prisma.IntFilter<"Transaction"> | number
+  installmentGroupId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  creditCardId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  bankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  destinationBankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  isTransfer?: Prisma.BoolFilter<"Transaction"> | boolean
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  creditCard?: Prisma.XOR<Prisma.CreditCardNullableScalarRelationFilter, Prisma.CreditCardWhereInput> | null
+  bankAccount?: Prisma.XOR<Prisma.BankAccountNullableScalarRelationFilter, Prisma.BankAccountWhereInput> | null
+  destinationBankAccount?: Prisma.XOR<Prisma.BankAccountNullableScalarRelationFilter, Prisma.BankAccountWhereInput> | null
 }, "id">
 
 export type TransactionOrderByWithAggregationInput = {
@@ -289,6 +416,17 @@ export type TransactionOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  paymentMethod?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  installments?: Prisma.SortOrder
+  currentInstallment?: Prisma.SortOrder
+  installmentGroupId?: Prisma.SortOrderInput | Prisma.SortOrder
+  creditCardId?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  destinationBankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isTransfer?: Prisma.SortOrder
   _count?: Prisma.TransactionCountOrderByAggregateInput
   _avg?: Prisma.TransactionAvgOrderByAggregateInput
   _max?: Prisma.TransactionMaxOrderByAggregateInput
@@ -309,6 +447,17 @@ export type TransactionScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Transaction"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Transaction"> | Date | string
   categoryId?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
+  paymentMethod?: Prisma.EnumPaymentMethodWithAggregatesFilter<"Transaction"> | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusWithAggregatesFilter<"Transaction"> | $Enums.TransactionStatus
+  dueDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Transaction"> | Date | string | null
+  paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Transaction"> | Date | string | null
+  installments?: Prisma.IntWithAggregatesFilter<"Transaction"> | number
+  currentInstallment?: Prisma.IntWithAggregatesFilter<"Transaction"> | number
+  installmentGroupId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
+  creditCardId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
+  bankAccountId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
+  destinationBankAccountId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
+  isTransfer?: Prisma.BoolWithAggregatesFilter<"Transaction"> | boolean
 }
 
 export type TransactionCreateInput = {
@@ -320,7 +469,18 @@ export type TransactionCreateInput = {
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  isTransfer?: boolean
   category: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
+  creditCard?: Prisma.CreditCardCreateNestedOneWithoutTransactionsInput
+  bankAccount?: Prisma.BankAccountCreateNestedOneWithoutTransactionsInput
+  destinationBankAccount?: Prisma.BankAccountCreateNestedOneWithoutIncomingTransfersInput
 }
 
 export type TransactionUncheckedCreateInput = {
@@ -333,6 +493,17 @@ export type TransactionUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   categoryId: string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  creditCardId?: string | null
+  bankAccountId?: string | null
+  destinationBankAccountId?: string | null
+  isTransfer?: boolean
 }
 
 export type TransactionUpdateInput = {
@@ -344,7 +515,18 @@ export type TransactionUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
   category?: Prisma.CategoryUpdateOneRequiredWithoutTransactionsNestedInput
+  creditCard?: Prisma.CreditCardUpdateOneWithoutTransactionsNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneWithoutTransactionsNestedInput
+  destinationBankAccount?: Prisma.BankAccountUpdateOneWithoutIncomingTransfersNestedInput
 }
 
 export type TransactionUncheckedUpdateInput = {
@@ -357,6 +539,17 @@ export type TransactionUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type TransactionCreateManyInput = {
@@ -369,6 +562,17 @@ export type TransactionCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   categoryId: string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  creditCardId?: string | null
+  bankAccountId?: string | null
+  destinationBankAccountId?: string | null
+  isTransfer?: boolean
 }
 
 export type TransactionUpdateManyMutationInput = {
@@ -380,6 +584,14 @@ export type TransactionUpdateManyMutationInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type TransactionUncheckedUpdateManyInput = {
@@ -392,6 +604,17 @@ export type TransactionUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type TransactionListRelationFilter = {
@@ -414,10 +637,23 @@ export type TransactionCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  paymentMethod?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  dueDate?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  installments?: Prisma.SortOrder
+  currentInstallment?: Prisma.SortOrder
+  installmentGroupId?: Prisma.SortOrder
+  creditCardId?: Prisma.SortOrder
+  bankAccountId?: Prisma.SortOrder
+  destinationBankAccountId?: Prisma.SortOrder
+  isTransfer?: Prisma.SortOrder
 }
 
 export type TransactionAvgOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  installments?: Prisma.SortOrder
+  currentInstallment?: Prisma.SortOrder
 }
 
 export type TransactionMaxOrderByAggregateInput = {
@@ -430,6 +666,17 @@ export type TransactionMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  paymentMethod?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  dueDate?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  installments?: Prisma.SortOrder
+  currentInstallment?: Prisma.SortOrder
+  installmentGroupId?: Prisma.SortOrder
+  creditCardId?: Prisma.SortOrder
+  bankAccountId?: Prisma.SortOrder
+  destinationBankAccountId?: Prisma.SortOrder
+  isTransfer?: Prisma.SortOrder
 }
 
 export type TransactionMinOrderByAggregateInput = {
@@ -442,10 +689,149 @@ export type TransactionMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  paymentMethod?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  dueDate?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  installments?: Prisma.SortOrder
+  currentInstallment?: Prisma.SortOrder
+  installmentGroupId?: Prisma.SortOrder
+  creditCardId?: Prisma.SortOrder
+  bankAccountId?: Prisma.SortOrder
+  destinationBankAccountId?: Prisma.SortOrder
+  isTransfer?: Prisma.SortOrder
 }
 
 export type TransactionSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  installments?: Prisma.SortOrder
+  currentInstallment?: Prisma.SortOrder
+}
+
+export type TransactionCreateNestedManyWithoutBankAccountInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutBankAccountInput, Prisma.TransactionUncheckedCreateWithoutBankAccountInput> | Prisma.TransactionCreateWithoutBankAccountInput[] | Prisma.TransactionUncheckedCreateWithoutBankAccountInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutBankAccountInput | Prisma.TransactionCreateOrConnectWithoutBankAccountInput[]
+  createMany?: Prisma.TransactionCreateManyBankAccountInputEnvelope
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+}
+
+export type TransactionCreateNestedManyWithoutDestinationBankAccountInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutDestinationBankAccountInput, Prisma.TransactionUncheckedCreateWithoutDestinationBankAccountInput> | Prisma.TransactionCreateWithoutDestinationBankAccountInput[] | Prisma.TransactionUncheckedCreateWithoutDestinationBankAccountInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutDestinationBankAccountInput | Prisma.TransactionCreateOrConnectWithoutDestinationBankAccountInput[]
+  createMany?: Prisma.TransactionCreateManyDestinationBankAccountInputEnvelope
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+}
+
+export type TransactionUncheckedCreateNestedManyWithoutBankAccountInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutBankAccountInput, Prisma.TransactionUncheckedCreateWithoutBankAccountInput> | Prisma.TransactionCreateWithoutBankAccountInput[] | Prisma.TransactionUncheckedCreateWithoutBankAccountInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutBankAccountInput | Prisma.TransactionCreateOrConnectWithoutBankAccountInput[]
+  createMany?: Prisma.TransactionCreateManyBankAccountInputEnvelope
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+}
+
+export type TransactionUncheckedCreateNestedManyWithoutDestinationBankAccountInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutDestinationBankAccountInput, Prisma.TransactionUncheckedCreateWithoutDestinationBankAccountInput> | Prisma.TransactionCreateWithoutDestinationBankAccountInput[] | Prisma.TransactionUncheckedCreateWithoutDestinationBankAccountInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutDestinationBankAccountInput | Prisma.TransactionCreateOrConnectWithoutDestinationBankAccountInput[]
+  createMany?: Prisma.TransactionCreateManyDestinationBankAccountInputEnvelope
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+}
+
+export type TransactionUpdateManyWithoutBankAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutBankAccountInput, Prisma.TransactionUncheckedCreateWithoutBankAccountInput> | Prisma.TransactionCreateWithoutBankAccountInput[] | Prisma.TransactionUncheckedCreateWithoutBankAccountInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutBankAccountInput | Prisma.TransactionCreateOrConnectWithoutBankAccountInput[]
+  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutBankAccountInput | Prisma.TransactionUpsertWithWhereUniqueWithoutBankAccountInput[]
+  createMany?: Prisma.TransactionCreateManyBankAccountInputEnvelope
+  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutBankAccountInput | Prisma.TransactionUpdateWithWhereUniqueWithoutBankAccountInput[]
+  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutBankAccountInput | Prisma.TransactionUpdateManyWithWhereWithoutBankAccountInput[]
+  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
+}
+
+export type TransactionUpdateManyWithoutDestinationBankAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutDestinationBankAccountInput, Prisma.TransactionUncheckedCreateWithoutDestinationBankAccountInput> | Prisma.TransactionCreateWithoutDestinationBankAccountInput[] | Prisma.TransactionUncheckedCreateWithoutDestinationBankAccountInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutDestinationBankAccountInput | Prisma.TransactionCreateOrConnectWithoutDestinationBankAccountInput[]
+  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutDestinationBankAccountInput | Prisma.TransactionUpsertWithWhereUniqueWithoutDestinationBankAccountInput[]
+  createMany?: Prisma.TransactionCreateManyDestinationBankAccountInputEnvelope
+  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutDestinationBankAccountInput | Prisma.TransactionUpdateWithWhereUniqueWithoutDestinationBankAccountInput[]
+  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutDestinationBankAccountInput | Prisma.TransactionUpdateManyWithWhereWithoutDestinationBankAccountInput[]
+  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
+}
+
+export type TransactionUncheckedUpdateManyWithoutBankAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutBankAccountInput, Prisma.TransactionUncheckedCreateWithoutBankAccountInput> | Prisma.TransactionCreateWithoutBankAccountInput[] | Prisma.TransactionUncheckedCreateWithoutBankAccountInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutBankAccountInput | Prisma.TransactionCreateOrConnectWithoutBankAccountInput[]
+  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutBankAccountInput | Prisma.TransactionUpsertWithWhereUniqueWithoutBankAccountInput[]
+  createMany?: Prisma.TransactionCreateManyBankAccountInputEnvelope
+  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutBankAccountInput | Prisma.TransactionUpdateWithWhereUniqueWithoutBankAccountInput[]
+  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutBankAccountInput | Prisma.TransactionUpdateManyWithWhereWithoutBankAccountInput[]
+  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
+}
+
+export type TransactionUncheckedUpdateManyWithoutDestinationBankAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutDestinationBankAccountInput, Prisma.TransactionUncheckedCreateWithoutDestinationBankAccountInput> | Prisma.TransactionCreateWithoutDestinationBankAccountInput[] | Prisma.TransactionUncheckedCreateWithoutDestinationBankAccountInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutDestinationBankAccountInput | Prisma.TransactionCreateOrConnectWithoutDestinationBankAccountInput[]
+  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutDestinationBankAccountInput | Prisma.TransactionUpsertWithWhereUniqueWithoutDestinationBankAccountInput[]
+  createMany?: Prisma.TransactionCreateManyDestinationBankAccountInputEnvelope
+  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutDestinationBankAccountInput | Prisma.TransactionUpdateWithWhereUniqueWithoutDestinationBankAccountInput[]
+  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutDestinationBankAccountInput | Prisma.TransactionUpdateManyWithWhereWithoutDestinationBankAccountInput[]
+  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
+}
+
+export type TransactionCreateNestedManyWithoutCreditCardInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutCreditCardInput, Prisma.TransactionUncheckedCreateWithoutCreditCardInput> | Prisma.TransactionCreateWithoutCreditCardInput[] | Prisma.TransactionUncheckedCreateWithoutCreditCardInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutCreditCardInput | Prisma.TransactionCreateOrConnectWithoutCreditCardInput[]
+  createMany?: Prisma.TransactionCreateManyCreditCardInputEnvelope
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+}
+
+export type TransactionUncheckedCreateNestedManyWithoutCreditCardInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutCreditCardInput, Prisma.TransactionUncheckedCreateWithoutCreditCardInput> | Prisma.TransactionCreateWithoutCreditCardInput[] | Prisma.TransactionUncheckedCreateWithoutCreditCardInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutCreditCardInput | Prisma.TransactionCreateOrConnectWithoutCreditCardInput[]
+  createMany?: Prisma.TransactionCreateManyCreditCardInputEnvelope
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+}
+
+export type TransactionUpdateManyWithoutCreditCardNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutCreditCardInput, Prisma.TransactionUncheckedCreateWithoutCreditCardInput> | Prisma.TransactionCreateWithoutCreditCardInput[] | Prisma.TransactionUncheckedCreateWithoutCreditCardInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutCreditCardInput | Prisma.TransactionCreateOrConnectWithoutCreditCardInput[]
+  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutCreditCardInput | Prisma.TransactionUpsertWithWhereUniqueWithoutCreditCardInput[]
+  createMany?: Prisma.TransactionCreateManyCreditCardInputEnvelope
+  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutCreditCardInput | Prisma.TransactionUpdateWithWhereUniqueWithoutCreditCardInput[]
+  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutCreditCardInput | Prisma.TransactionUpdateManyWithWhereWithoutCreditCardInput[]
+  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
+}
+
+export type TransactionUncheckedUpdateManyWithoutCreditCardNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionCreateWithoutCreditCardInput, Prisma.TransactionUncheckedCreateWithoutCreditCardInput> | Prisma.TransactionCreateWithoutCreditCardInput[] | Prisma.TransactionUncheckedCreateWithoutCreditCardInput[]
+  connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutCreditCardInput | Prisma.TransactionCreateOrConnectWithoutCreditCardInput[]
+  upsert?: Prisma.TransactionUpsertWithWhereUniqueWithoutCreditCardInput | Prisma.TransactionUpsertWithWhereUniqueWithoutCreditCardInput[]
+  createMany?: Prisma.TransactionCreateManyCreditCardInputEnvelope
+  set?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  disconnect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  delete?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  connect?: Prisma.TransactionWhereUniqueInput | Prisma.TransactionWhereUniqueInput[]
+  update?: Prisma.TransactionUpdateWithWhereUniqueWithoutCreditCardInput | Prisma.TransactionUpdateWithWhereUniqueWithoutCreditCardInput[]
+  updateMany?: Prisma.TransactionUpdateManyWithWhereWithoutCreditCardInput | Prisma.TransactionUpdateManyWithWhereWithoutCreditCardInput[]
+  deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
 }
 
 export type TransactionCreateNestedManyWithoutCategoryInput = {
@@ -490,12 +876,260 @@ export type TransactionUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type EnumPaymentMethodFieldUpdateOperationsInput = {
+  set?: $Enums.PaymentMethod
+}
+
+export type EnumTransactionStatusFieldUpdateOperationsInput = {
+  set?: $Enums.TransactionStatus
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
+export type TransactionCreateWithoutBankAccountInput = {
+  id?: string
+  description: string
+  amount: number
+  date: Date | string
+  type: $Enums.TransactionType
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  isTransfer?: boolean
+  category: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
+  creditCard?: Prisma.CreditCardCreateNestedOneWithoutTransactionsInput
+  destinationBankAccount?: Prisma.BankAccountCreateNestedOneWithoutIncomingTransfersInput
+}
+
+export type TransactionUncheckedCreateWithoutBankAccountInput = {
+  id?: string
+  description: string
+  amount: number
+  date: Date | string
+  type: $Enums.TransactionType
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categoryId: string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  creditCardId?: string | null
+  destinationBankAccountId?: string | null
+  isTransfer?: boolean
+}
+
+export type TransactionCreateOrConnectWithoutBankAccountInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutBankAccountInput, Prisma.TransactionUncheckedCreateWithoutBankAccountInput>
+}
+
+export type TransactionCreateManyBankAccountInputEnvelope = {
+  data: Prisma.TransactionCreateManyBankAccountInput | Prisma.TransactionCreateManyBankAccountInput[]
+  skipDuplicates?: boolean
+}
+
+export type TransactionCreateWithoutDestinationBankAccountInput = {
+  id?: string
+  description: string
+  amount: number
+  date: Date | string
+  type: $Enums.TransactionType
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  isTransfer?: boolean
+  category: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
+  creditCard?: Prisma.CreditCardCreateNestedOneWithoutTransactionsInput
+  bankAccount?: Prisma.BankAccountCreateNestedOneWithoutTransactionsInput
+}
+
+export type TransactionUncheckedCreateWithoutDestinationBankAccountInput = {
+  id?: string
+  description: string
+  amount: number
+  date: Date | string
+  type: $Enums.TransactionType
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categoryId: string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  creditCardId?: string | null
+  bankAccountId?: string | null
+  isTransfer?: boolean
+}
+
+export type TransactionCreateOrConnectWithoutDestinationBankAccountInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutDestinationBankAccountInput, Prisma.TransactionUncheckedCreateWithoutDestinationBankAccountInput>
+}
+
+export type TransactionCreateManyDestinationBankAccountInputEnvelope = {
+  data: Prisma.TransactionCreateManyDestinationBankAccountInput | Prisma.TransactionCreateManyDestinationBankAccountInput[]
+  skipDuplicates?: boolean
+}
+
+export type TransactionUpsertWithWhereUniqueWithoutBankAccountInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  update: Prisma.XOR<Prisma.TransactionUpdateWithoutBankAccountInput, Prisma.TransactionUncheckedUpdateWithoutBankAccountInput>
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutBankAccountInput, Prisma.TransactionUncheckedCreateWithoutBankAccountInput>
+}
+
+export type TransactionUpdateWithWhereUniqueWithoutBankAccountInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  data: Prisma.XOR<Prisma.TransactionUpdateWithoutBankAccountInput, Prisma.TransactionUncheckedUpdateWithoutBankAccountInput>
+}
+
+export type TransactionUpdateManyWithWhereWithoutBankAccountInput = {
+  where: Prisma.TransactionScalarWhereInput
+  data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutBankAccountInput>
+}
+
+export type TransactionScalarWhereInput = {
+  AND?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
+  OR?: Prisma.TransactionScalarWhereInput[]
+  NOT?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
+  id?: Prisma.StringFilter<"Transaction"> | string
+  description?: Prisma.StringFilter<"Transaction"> | string
+  amount?: Prisma.FloatFilter<"Transaction"> | number
+  date?: Prisma.DateTimeFilter<"Transaction"> | Date | string
+  type?: Prisma.EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
+  userId?: Prisma.StringFilter<"Transaction"> | string
+  createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
+  categoryId?: Prisma.StringFilter<"Transaction"> | string
+  paymentMethod?: Prisma.EnumPaymentMethodFilter<"Transaction"> | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
+  dueDate?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
+  installments?: Prisma.IntFilter<"Transaction"> | number
+  currentInstallment?: Prisma.IntFilter<"Transaction"> | number
+  installmentGroupId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  creditCardId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  bankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  destinationBankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  isTransfer?: Prisma.BoolFilter<"Transaction"> | boolean
+}
+
+export type TransactionUpsertWithWhereUniqueWithoutDestinationBankAccountInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  update: Prisma.XOR<Prisma.TransactionUpdateWithoutDestinationBankAccountInput, Prisma.TransactionUncheckedUpdateWithoutDestinationBankAccountInput>
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutDestinationBankAccountInput, Prisma.TransactionUncheckedCreateWithoutDestinationBankAccountInput>
+}
+
+export type TransactionUpdateWithWhereUniqueWithoutDestinationBankAccountInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  data: Prisma.XOR<Prisma.TransactionUpdateWithoutDestinationBankAccountInput, Prisma.TransactionUncheckedUpdateWithoutDestinationBankAccountInput>
+}
+
+export type TransactionUpdateManyWithWhereWithoutDestinationBankAccountInput = {
+  where: Prisma.TransactionScalarWhereInput
+  data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutDestinationBankAccountInput>
+}
+
+export type TransactionCreateWithoutCreditCardInput = {
+  id?: string
+  description: string
+  amount: number
+  date: Date | string
+  type: $Enums.TransactionType
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  isTransfer?: boolean
+  category: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
+  bankAccount?: Prisma.BankAccountCreateNestedOneWithoutTransactionsInput
+  destinationBankAccount?: Prisma.BankAccountCreateNestedOneWithoutIncomingTransfersInput
+}
+
+export type TransactionUncheckedCreateWithoutCreditCardInput = {
+  id?: string
+  description: string
+  amount: number
+  date: Date | string
+  type: $Enums.TransactionType
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categoryId: string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  bankAccountId?: string | null
+  destinationBankAccountId?: string | null
+  isTransfer?: boolean
+}
+
+export type TransactionCreateOrConnectWithoutCreditCardInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutCreditCardInput, Prisma.TransactionUncheckedCreateWithoutCreditCardInput>
+}
+
+export type TransactionCreateManyCreditCardInputEnvelope = {
+  data: Prisma.TransactionCreateManyCreditCardInput | Prisma.TransactionCreateManyCreditCardInput[]
+  skipDuplicates?: boolean
+}
+
+export type TransactionUpsertWithWhereUniqueWithoutCreditCardInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  update: Prisma.XOR<Prisma.TransactionUpdateWithoutCreditCardInput, Prisma.TransactionUncheckedUpdateWithoutCreditCardInput>
+  create: Prisma.XOR<Prisma.TransactionCreateWithoutCreditCardInput, Prisma.TransactionUncheckedCreateWithoutCreditCardInput>
+}
+
+export type TransactionUpdateWithWhereUniqueWithoutCreditCardInput = {
+  where: Prisma.TransactionWhereUniqueInput
+  data: Prisma.XOR<Prisma.TransactionUpdateWithoutCreditCardInput, Prisma.TransactionUncheckedUpdateWithoutCreditCardInput>
+}
+
+export type TransactionUpdateManyWithWhereWithoutCreditCardInput = {
+  where: Prisma.TransactionScalarWhereInput
+  data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutCreditCardInput>
 }
 
 export type TransactionCreateWithoutCategoryInput = {
@@ -507,6 +1141,17 @@ export type TransactionCreateWithoutCategoryInput = {
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  isTransfer?: boolean
+  creditCard?: Prisma.CreditCardCreateNestedOneWithoutTransactionsInput
+  bankAccount?: Prisma.BankAccountCreateNestedOneWithoutTransactionsInput
+  destinationBankAccount?: Prisma.BankAccountCreateNestedOneWithoutIncomingTransfersInput
 }
 
 export type TransactionUncheckedCreateWithoutCategoryInput = {
@@ -518,6 +1163,17 @@ export type TransactionUncheckedCreateWithoutCategoryInput = {
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  creditCardId?: string | null
+  bankAccountId?: string | null
+  destinationBankAccountId?: string | null
+  isTransfer?: boolean
 }
 
 export type TransactionCreateOrConnectWithoutCategoryInput = {
@@ -546,19 +1202,268 @@ export type TransactionUpdateManyWithWhereWithoutCategoryInput = {
   data: Prisma.XOR<Prisma.TransactionUpdateManyMutationInput, Prisma.TransactionUncheckedUpdateManyWithoutCategoryInput>
 }
 
-export type TransactionScalarWhereInput = {
-  AND?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
-  OR?: Prisma.TransactionScalarWhereInput[]
-  NOT?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
-  id?: Prisma.StringFilter<"Transaction"> | string
-  description?: Prisma.StringFilter<"Transaction"> | string
-  amount?: Prisma.FloatFilter<"Transaction"> | number
-  date?: Prisma.DateTimeFilter<"Transaction"> | Date | string
-  type?: Prisma.EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
-  userId?: Prisma.StringFilter<"Transaction"> | string
-  createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
-  categoryId?: Prisma.StringFilter<"Transaction"> | string
+export type TransactionCreateManyBankAccountInput = {
+  id?: string
+  description: string
+  amount: number
+  date: Date | string
+  type: $Enums.TransactionType
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categoryId: string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  creditCardId?: string | null
+  destinationBankAccountId?: string | null
+  isTransfer?: boolean
+}
+
+export type TransactionCreateManyDestinationBankAccountInput = {
+  id?: string
+  description: string
+  amount: number
+  date: Date | string
+  type: $Enums.TransactionType
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categoryId: string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  creditCardId?: string | null
+  bankAccountId?: string | null
+  isTransfer?: boolean
+}
+
+export type TransactionUpdateWithoutBankAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  category?: Prisma.CategoryUpdateOneRequiredWithoutTransactionsNestedInput
+  creditCard?: Prisma.CreditCardUpdateOneWithoutTransactionsNestedInput
+  destinationBankAccount?: Prisma.BankAccountUpdateOneWithoutIncomingTransfersNestedInput
+}
+
+export type TransactionUncheckedUpdateWithoutBankAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type TransactionUncheckedUpdateManyWithoutBankAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type TransactionUpdateWithoutDestinationBankAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  category?: Prisma.CategoryUpdateOneRequiredWithoutTransactionsNestedInput
+  creditCard?: Prisma.CreditCardUpdateOneWithoutTransactionsNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneWithoutTransactionsNestedInput
+}
+
+export type TransactionUncheckedUpdateWithoutDestinationBankAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type TransactionUncheckedUpdateManyWithoutDestinationBankAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type TransactionCreateManyCreditCardInput = {
+  id?: string
+  description: string
+  amount: number
+  date: Date | string
+  type: $Enums.TransactionType
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categoryId: string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  bankAccountId?: string | null
+  destinationBankAccountId?: string | null
+  isTransfer?: boolean
+}
+
+export type TransactionUpdateWithoutCreditCardInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  category?: Prisma.CategoryUpdateOneRequiredWithoutTransactionsNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneWithoutTransactionsNestedInput
+  destinationBankAccount?: Prisma.BankAccountUpdateOneWithoutIncomingTransfersNestedInput
+}
+
+export type TransactionUncheckedUpdateWithoutCreditCardInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type TransactionUncheckedUpdateManyWithoutCreditCardInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.FloatFieldUpdateOperationsInput | number
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type TransactionCreateManyCategoryInput = {
@@ -570,6 +1475,17 @@ export type TransactionCreateManyCategoryInput = {
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  paymentMethod?: $Enums.PaymentMethod
+  status?: $Enums.TransactionStatus
+  dueDate?: Date | string | null
+  paidAt?: Date | string | null
+  installments?: number
+  currentInstallment?: number
+  installmentGroupId?: string | null
+  creditCardId?: string | null
+  bankAccountId?: string | null
+  destinationBankAccountId?: string | null
+  isTransfer?: boolean
 }
 
 export type TransactionUpdateWithoutCategoryInput = {
@@ -581,6 +1497,17 @@ export type TransactionUpdateWithoutCategoryInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creditCard?: Prisma.CreditCardUpdateOneWithoutTransactionsNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneWithoutTransactionsNestedInput
+  destinationBankAccount?: Prisma.BankAccountUpdateOneWithoutIncomingTransfersNestedInput
 }
 
 export type TransactionUncheckedUpdateWithoutCategoryInput = {
@@ -592,6 +1519,17 @@ export type TransactionUncheckedUpdateWithoutCategoryInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type TransactionUncheckedUpdateManyWithoutCategoryInput = {
@@ -603,6 +1541,17 @@ export type TransactionUncheckedUpdateManyWithoutCategoryInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
+  installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -617,7 +1566,21 @@ export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   createdAt?: boolean
   updatedAt?: boolean
   categoryId?: boolean
+  paymentMethod?: boolean
+  status?: boolean
+  dueDate?: boolean
+  paidAt?: boolean
+  installments?: boolean
+  currentInstallment?: boolean
+  installmentGroupId?: boolean
+  creditCardId?: boolean
+  bankAccountId?: boolean
+  destinationBankAccountId?: boolean
+  isTransfer?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  creditCard?: boolean | Prisma.Transaction$creditCardArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.Transaction$bankAccountArgs<ExtArgs>
+  destinationBankAccount?: boolean | Prisma.Transaction$destinationBankAccountArgs<ExtArgs>
 }, ExtArgs["result"]["transaction"]>
 
 export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -630,7 +1593,21 @@ export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   createdAt?: boolean
   updatedAt?: boolean
   categoryId?: boolean
+  paymentMethod?: boolean
+  status?: boolean
+  dueDate?: boolean
+  paidAt?: boolean
+  installments?: boolean
+  currentInstallment?: boolean
+  installmentGroupId?: boolean
+  creditCardId?: boolean
+  bankAccountId?: boolean
+  destinationBankAccountId?: boolean
+  isTransfer?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  creditCard?: boolean | Prisma.Transaction$creditCardArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.Transaction$bankAccountArgs<ExtArgs>
+  destinationBankAccount?: boolean | Prisma.Transaction$destinationBankAccountArgs<ExtArgs>
 }, ExtArgs["result"]["transaction"]>
 
 export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -643,7 +1620,21 @@ export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   createdAt?: boolean
   updatedAt?: boolean
   categoryId?: boolean
+  paymentMethod?: boolean
+  status?: boolean
+  dueDate?: boolean
+  paidAt?: boolean
+  installments?: boolean
+  currentInstallment?: boolean
+  installmentGroupId?: boolean
+  creditCardId?: boolean
+  bankAccountId?: boolean
+  destinationBankAccountId?: boolean
+  isTransfer?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  creditCard?: boolean | Prisma.Transaction$creditCardArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.Transaction$bankAccountArgs<ExtArgs>
+  destinationBankAccount?: boolean | Prisma.Transaction$destinationBankAccountArgs<ExtArgs>
 }, ExtArgs["result"]["transaction"]>
 
 export type TransactionSelectScalar = {
@@ -656,23 +1647,46 @@ export type TransactionSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   categoryId?: boolean
+  paymentMethod?: boolean
+  status?: boolean
+  dueDate?: boolean
+  paidAt?: boolean
+  installments?: boolean
+  currentInstallment?: boolean
+  installmentGroupId?: boolean
+  creditCardId?: boolean
+  bankAccountId?: boolean
+  destinationBankAccountId?: boolean
+  isTransfer?: boolean
 }
 
-export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "amount" | "date" | "type" | "userId" | "createdAt" | "updatedAt" | "categoryId", ExtArgs["result"]["transaction"]>
+export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "amount" | "date" | "type" | "userId" | "createdAt" | "updatedAt" | "categoryId" | "paymentMethod" | "status" | "dueDate" | "paidAt" | "installments" | "currentInstallment" | "installmentGroupId" | "creditCardId" | "bankAccountId" | "destinationBankAccountId" | "isTransfer", ExtArgs["result"]["transaction"]>
 export type TransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  creditCard?: boolean | Prisma.Transaction$creditCardArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.Transaction$bankAccountArgs<ExtArgs>
+  destinationBankAccount?: boolean | Prisma.Transaction$destinationBankAccountArgs<ExtArgs>
 }
 export type TransactionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  creditCard?: boolean | Prisma.Transaction$creditCardArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.Transaction$bankAccountArgs<ExtArgs>
+  destinationBankAccount?: boolean | Prisma.Transaction$destinationBankAccountArgs<ExtArgs>
 }
 export type TransactionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  creditCard?: boolean | Prisma.Transaction$creditCardArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.Transaction$bankAccountArgs<ExtArgs>
+  destinationBankAccount?: boolean | Prisma.Transaction$destinationBankAccountArgs<ExtArgs>
 }
 
 export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Transaction"
   objects: {
     category: Prisma.$CategoryPayload<ExtArgs>
+    creditCard: Prisma.$CreditCardPayload<ExtArgs> | null
+    bankAccount: Prisma.$BankAccountPayload<ExtArgs> | null
+    destinationBankAccount: Prisma.$BankAccountPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -684,6 +1698,17 @@ export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     createdAt: Date
     updatedAt: Date
     categoryId: string
+    paymentMethod: $Enums.PaymentMethod
+    status: $Enums.TransactionStatus
+    dueDate: Date | null
+    paidAt: Date | null
+    installments: number
+    currentInstallment: number
+    installmentGroupId: string | null
+    creditCardId: string | null
+    bankAccountId: string | null
+    destinationBankAccountId: string | null
+    isTransfer: boolean
   }, ExtArgs["result"]["transaction"]>
   composites: {}
 }
@@ -1079,6 +2104,9 @@ readonly fields: TransactionFieldRefs;
 export interface Prisma__TransactionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  creditCard<T extends Prisma.Transaction$creditCardArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$creditCardArgs<ExtArgs>>): Prisma.Prisma__CreditCardClient<runtime.Types.Result.GetResult<Prisma.$CreditCardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  bankAccount<T extends Prisma.Transaction$bankAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$bankAccountArgs<ExtArgs>>): Prisma.Prisma__BankAccountClient<runtime.Types.Result.GetResult<Prisma.$BankAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  destinationBankAccount<T extends Prisma.Transaction$destinationBankAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transaction$destinationBankAccountArgs<ExtArgs>>): Prisma.Prisma__BankAccountClient<runtime.Types.Result.GetResult<Prisma.$BankAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1117,6 +2145,17 @@ export interface TransactionFieldRefs {
   readonly createdAt: Prisma.FieldRef<"Transaction", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Transaction", 'DateTime'>
   readonly categoryId: Prisma.FieldRef<"Transaction", 'String'>
+  readonly paymentMethod: Prisma.FieldRef<"Transaction", 'PaymentMethod'>
+  readonly status: Prisma.FieldRef<"Transaction", 'TransactionStatus'>
+  readonly dueDate: Prisma.FieldRef<"Transaction", 'DateTime'>
+  readonly paidAt: Prisma.FieldRef<"Transaction", 'DateTime'>
+  readonly installments: Prisma.FieldRef<"Transaction", 'Int'>
+  readonly currentInstallment: Prisma.FieldRef<"Transaction", 'Int'>
+  readonly installmentGroupId: Prisma.FieldRef<"Transaction", 'String'>
+  readonly creditCardId: Prisma.FieldRef<"Transaction", 'String'>
+  readonly bankAccountId: Prisma.FieldRef<"Transaction", 'String'>
+  readonly destinationBankAccountId: Prisma.FieldRef<"Transaction", 'String'>
+  readonly isTransfer: Prisma.FieldRef<"Transaction", 'Boolean'>
 }
     
 
@@ -1510,6 +2549,63 @@ export type TransactionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many Transactions to delete.
    */
   limit?: number
+}
+
+/**
+ * Transaction.creditCard
+ */
+export type Transaction$creditCardArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditCard
+   */
+  select?: Prisma.CreditCardSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditCard
+   */
+  omit?: Prisma.CreditCardOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditCardInclude<ExtArgs> | null
+  where?: Prisma.CreditCardWhereInput
+}
+
+/**
+ * Transaction.bankAccount
+ */
+export type Transaction$bankAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankAccount
+   */
+  select?: Prisma.BankAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankAccount
+   */
+  omit?: Prisma.BankAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankAccountInclude<ExtArgs> | null
+  where?: Prisma.BankAccountWhereInput
+}
+
+/**
+ * Transaction.destinationBankAccount
+ */
+export type Transaction$destinationBankAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankAccount
+   */
+  select?: Prisma.BankAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankAccount
+   */
+  omit?: Prisma.BankAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankAccountInclude<ExtArgs> | null
+  where?: Prisma.BankAccountWhereInput
 }
 
 /**

@@ -48,6 +48,8 @@ export const AnyNull = runtime.objectEnumValues.instances.AnyNull
 
 
 export const ModelName = {
+  BankAccount: 'BankAccount',
+  CreditCard: 'CreditCard',
   Category: 'Category',
   Transaction: 'Transaction'
 } as const
@@ -66,6 +68,37 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const BankAccountScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  type: 'type',
+  initialBalance: 'initialBalance',
+  color: 'color',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BankAccountScalarFieldEnum = (typeof BankAccountScalarFieldEnum)[keyof typeof BankAccountScalarFieldEnum]
+
+
+export const CreditCardScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  lastDigits: 'lastDigits',
+  limit: 'limit',
+  initialUsedLimit: 'initialUsedLimit',
+  closingDay: 'closingDay',
+  dueDay: 'dueDay',
+  color: 'color',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditCardScalarFieldEnum = (typeof CreditCardScalarFieldEnum)[keyof typeof CreditCardScalarFieldEnum]
 
 
 export const CategoryScalarFieldEnum = {
@@ -89,7 +122,18 @@ export const TransactionScalarFieldEnum = {
   userId: 'userId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  categoryId: 'categoryId'
+  categoryId: 'categoryId',
+  paymentMethod: 'paymentMethod',
+  status: 'status',
+  dueDate: 'dueDate',
+  paidAt: 'paidAt',
+  installments: 'installments',
+  currentInstallment: 'currentInstallment',
+  installmentGroupId: 'installmentGroupId',
+  creditCardId: 'creditCardId',
+  bankAccountId: 'bankAccountId',
+  destinationBankAccountId: 'destinationBankAccountId',
+  isTransfer: 'isTransfer'
 } as const
 
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
@@ -109,4 +153,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

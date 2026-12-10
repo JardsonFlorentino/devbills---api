@@ -44,6 +44,43 @@ Ela foi construída com foco em boas práticas de API moderna:
 
 - Identificação do usuário por userId derivado do Firebase (middleware de auth)
 
+## Cartões, formas de pagamento e contas a pagar
+
+As rotas abaixo usam o token Firebase no cabeçalho `Authorization: Bearer <token>`.
+
+| Rota | Comportamento |
+| --- | --- |
+| `GET /api/credit-cards` | Lista os cartões com `initialUsedLimit`, `usedLimit` (uso inicial mais despesas pendentes) e `availableLimit` (limite menos uso). |
+| `POST /api/credit-cards` | Cria um cartão e retorna `201`. |
+| `PUT /api/credit-cards/:id` | Atualiza os dados completos do cartão. |
+| `DELETE /api/credit-cards/:id` | Exclui o cartão e retorna `204`. As transações permanecem no histórico. |
+| `PATCH /api/credit-cards/:id/pay-invoice` | Recebe `{ month, year }`, dá baixa nas pendências da fatura com vencimento no mês UTC e retorna `{ count }`. |
+| `PATCH /api/transactions/:id/pay` | Dá baixa em uma despesa pendente e retorna a transação atualizada. |
+
+O cadastro de cartão recebe `name`, `lastDigits` (string com três dígitos), `limit` positivo, `closingDay` e `dueDay` inteiros de 1 a 31, e `color`.
+
+O cadastro e a edição também aceitam `availableLimit`. Quando enviado, o uso inicial é recalculado a partir do limite total, do disponível informado e das despesas pendentes. Na edição, omitir `availableLimit` preserva o uso inicial gravado.
+
+`POST /api/transactions` aceita `paymentMethod` (`cash`, `pix`, `debit`, `credit_card` ou `boleto`), `status` (`paid` ou `pending`), `dueDate`, `creditCardId` e `installments` (1 a 24). Os padrões são `pix`, `paid` e uma parcela. Despesas de cartão exigem um cartão do usuário e entram como pendentes com vencimento calculado em UTC. O endpoint retorna um objeto para lançamento único e um array para compras parceladas. A divisão usa centavos e exige que cada parcela tenha valor positivo.
+
+`GET /api/transactions` aceita os filtros `status` e `creditCardId`. A listagem, o resumo e o histórico usam `dueDate` quando preenchido e `date` para os demais lançamentos. O resumo e o histórico incluem apenas valores pagos nos totais realizados. O resumo também retorna `pendingExpenses` e `projectedBalance`.
+
+## Contas bancárias, transferências e recorrência
+
+As rotas usam autenticação Firebase e limitam as operações aos registros do usuário.
+
+| Rota | Comportamento |
+| --- | --- |
+| `GET /api/bank-accounts` | Lista contas com `currentBalance`, calculado a partir do saldo inicial e das movimentações pagas. |
+| `POST /api/bank-accounts` e `PUT /api/bank-accounts/:id` | Recebem `name`, `type` (`checking`, `savings`, `wallet` ou `investment`), `initialBalance` e `color`. |
+| `DELETE /api/bank-accounts/:id` | Retorna `204` e desvincula a conta das transações existentes. |
+| `POST /api/bank-accounts/transfer` | Recebe `bankAccountId`, `destinationBankAccountId`, `amount`, `date` e, opcionalmente, `description`. Cria uma transferência paga via Pix entre duas contas distintas do usuário. |
+| `PUT /api/transactions/:id` | Edita os campos enviados em uma única ocorrência. Preserva a data da baixa ao editar um lançamento já pago e limpa `paidAt` ao voltar para pendente. |
+
+`POST /api/transactions` aceita `bankAccountId` e `repeatMonths` de 1 a 24 para lançamentos fora do cartão de crédito. A primeira ocorrência mantém o status informado e as seguintes ficam pendentes. Cada ocorrência repete o valor integral e recebe datas mensais calculadas em UTC. O endpoint retorna um array quando cria mais de uma ocorrência.
+
+As rotas de baixa aceitam `bankAccountId` no corpo para debitar a conta escolhida. `GET /api/transactions?bankAccountId=...` inclui movimentações em que a conta é origem ou destino. O resumo e o histórico excluem transferências dos totais de receita e despesa. O resumo também retorna `totalBankBalance`, a soma dos saldos atuais de todas as contas do usuário.
+
 ## 🛠️ Stack Tecnológica (Backend)
 
 - Node.js – Runtime JavaScript

@@ -14,3 +14,32 @@ export const TransactionType = {
 } as const
 
 export type TransactionType = (typeof TransactionType)[keyof typeof TransactionType]
+
+
+export const PaymentMethod = {
+  cash: 'cash',
+  pix: 'pix',
+  debit: 'debit',
+  credit_card: 'credit_card',
+  boleto: 'boleto'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
+export const TransactionStatus = {
+  paid: 'paid',
+  pending: 'pending'
+} as const
+
+export type TransactionStatus = (typeof TransactionStatus)[keyof typeof TransactionStatus]
+
+
+export const BankAccountType = {
+  checking: 'checking',
+  savings: 'savings',
+  wallet: 'wallet',
+  investment: 'investment'
+} as const
+
+export type BankAccountType = (typeof BankAccountType)[keyof typeof BankAccountType]

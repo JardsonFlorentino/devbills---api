@@ -1,16 +1,15 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
-import type { GetTransactionsSummaryQuery } from "../../schemas/transaction.schema";
-import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc";
+import { getTransactionsSummarySchema } from "../../schemas/transaction.schema";
 import prisma from "../../config/prisma";
 import { CategorySummary } from "../../types/category.types";
 import { TransactionType } from "../../generated/prisma/enums";
 import { TransactionSummary } from "../../types/transaction.types";
 
-dayjs.extend(utc);
+import { transactionDateRange, utcMonth } from "../../services/transactionDates";
+import { listBankAccountsWithBalances } from "../../services/bankAccount.service";
 
 export const getTransactionsSummary = async (
-  request: FastifyRequest<{ Querystring: GetTransactionsSummaryQuery }>,
+  request: FastifyRequest,
   reply: FastifyReply,
 ): Promise<void> => {
   const userId = request.userId; 
@@ -20,47 +19,50 @@ export const getTransactionsSummary = async (
     return;
   }
 
-  const { month, year } = request.query;
-
-  if (!month || !year) {
-    reply.status(400).send({ message: "Month and year are required" });
+  const query = getTransactionsSummarySchema.safeParse(request.query);
+  if (!query.success) {
+    reply.status(400).send({ message: "Valid month and year are required" });
     return;
   }
-
-  const startDate = dayjs
-    .utc(`${year}-${month}-01`)
-    .startOf("month")
-    .toDate();
-  const endDate = dayjs.utc(startDate).endOf("month").toDate();
+  const { month, year } = query.data;
+  const start = utcMonth(year, month);
+  const startDate = start.toDate();
+  const nextMonth = start.add(1, "month").toDate();
 
   try {
-    const transactions = await prisma.transaction.findMany({
-      where: {
-        userId,
-        date: {
-          gte: startDate,
-          lte: endDate,
+    const [transactions, previousTransactions, bankAccounts] = await Promise.all([
+      prisma.transaction.findMany({
+        where: {
+          userId,
+          isTransfer: false,
+          ...transactionDateRange({ gte: startDate, lt: nextMonth }),
         },
-      },
-      include: {
-        category: true,
-      },
-    });
-
-    const previousTransactions = await prisma.transaction.findMany({
-      where: {
-        userId,
-        date: {
-          lt: startDate,
+        include: { category: true },
+      }),
+      prisma.transaction.findMany({
+        where: {
+          userId,
+          status: "paid",
+          isTransfer: false,
+          ...transactionDateRange({ lt: startDate }),
         },
-      },
-    });
+      }),
+      listBankAccountsWithBalances(userId),
+    ]);
+    const totalBankBalance = bankAccounts.reduce((total, account) => total + account.currentBalance, 0);
 
     let totalExpenses = 0;
     let totalIncomes = 0;
+    let pendingExpenses = 0;
     const groupedExpenses = new Map<string, CategorySummary>();
 
     for (const transaction of transactions) {
+      if (transaction.status === "pending") {
+        if (transaction.type === TransactionType.expense) {
+          pendingExpenses += transaction.amount;
+        }
+        continue;
+      }
       if (transaction.type === TransactionType.expense) {
         const existing =
           groupedExpenses.get(transaction.categoryId) ?? {
@@ -92,6 +94,7 @@ export const getTransactionsSummary = async (
     
     const monthResult = Number((totalIncomes - totalExpenses).toFixed(2));
     const balance = Number((previousBalance + monthResult).toFixed(2));
+    const projectedBalance = Number((balance - pendingExpenses).toFixed(2));
 
     const expensesByCategory = Array.from(groupedExpenses.values())
       .map((entry) => ({
@@ -108,6 +111,9 @@ export const getTransactionsSummary = async (
       balance,          
       previousBalance,  
       monthResult,     
+      pendingExpenses,
+      projectedBalance,
+      totalBankBalance,
       expensesByCategory,
     };
 

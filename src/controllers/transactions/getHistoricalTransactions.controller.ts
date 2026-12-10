@@ -1,15 +1,12 @@
 import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import prisma from "../../config/prisma";
-import type { GetHistoricalTransactionsQuery } from "../../schemas/transaction.schema";
+import { getHistoricalTransactionsSchema } from "../../schemas/transaction.schema";
+import { transactionDateRange, utcMonth } from "../../services/transactionDates";
 import "dayjs/locale/pt-br";
 
-dayjs.locale("pt-br");
-dayjs.extend(utc);
-
 export const getHistoricalTransactions = async (
-  request: FastifyRequest<{ Querystring: GetHistoricalTransactionsQuery }>,
+  request: FastifyRequest,
   reply: FastifyReply,
 ): Promise<void> => {
   const userId = request.userId;
@@ -18,38 +15,36 @@ export const getHistoricalTransactions = async (
     return;
   }
 
-  const { month, year, months: monthsRaw } = request.query;
-  const months = monthsRaw ?? 6; 
-
-  console.log(months);
-
-  const baseDate = new Date(year, month - 1, 1);
-  const startDate = dayjs
-    .utc(baseDate)
-    .subtract(months - 1, "month")
-    .startOf("month")
-    .toDate();
-
-  const endDate = dayjs.utc(baseDate).endOf("month").toDate();
+  const query = getHistoricalTransactionsSchema.safeParse(request.query);
+  if (!query.success) {
+    reply.status(400).send({ error: query.error.issues[0].message });
+    return;
+  }
+  const { month, year, months = 6 } = query.data;
+  const baseMonth = utcMonth(year, month).locale("pt-br");
+  const firstMonth = baseMonth.subtract(months - 1, "month");
 
   try {
-    const trasactions = await prisma.transaction.findMany({
+    const transactions = await prisma.transaction.findMany({
       where: {
         userId,
-        date: {
-          gte: startDate,
-          lte: endDate,
-        },
+        status: "paid",
+        isTransfer: false,
+        ...transactionDateRange({
+          gte: firstMonth.toDate(),
+          lt: baseMonth.add(1, "month").toDate(),
+        }),
       },
       select: {
         amount: true,
         type: true,
         date: true,
+        dueDate: true,
       },
     });
 
     const monthlyData = Array.from({ length: months }, (_, i) => {
-      const date = dayjs.utc(baseDate).subtract(months - 1 - i, "month");
+      const date = firstMonth.add(i, "month");
 
       return {
         name: date.format("MMM/YYYY"),
@@ -58,18 +53,21 @@ export const getHistoricalTransactions = async (
       };
     });
 
-    trasactions.forEach((trasactions) => {
-      const monthKey = dayjs.utc(trasactions.date).format("MMM/YYYY");
+    transactions.forEach((transaction) => {
+      const monthKey = dayjs.utc(transaction.dueDate ?? transaction.date).locale("pt-br").format("MMM/YYYY");
       const monthData = monthlyData.find((m) => m.name === monthKey);
 
       if (monthData) {
-        if (trasactions.type === "income") {
-          monthData.income += trasactions.amount;
+        if (transaction.type === "income") {
+          monthData.income += transaction.amount;
         } else {
-          monthData.expenses += trasactions.amount;
+          monthData.expenses += transaction.amount;
         }
       }
     });
     reply.send({ history: monthlyData });
-  } catch (error) {}
+  } catch (error) {
+    request.log.error({ err: error }, "Error fetching historical transactions");
+    reply.status(500).send({ error: "Internal Server Error" });
+  }
 };

@@ -1,39 +1,49 @@
 import { z } from "zod";
-import { TransactionType } from "../generated/prisma/client";
+import { PaymentMethod, TransactionStatus, TransactionType } from "../generated/prisma/client";
+import { bankAccountIdSchema } from "./bankAccount.schema";
 
-const transactionTypes = Object.values(TransactionType) as [string, string];
-
-export const createTransactionsSchema = z.object({
-  description: z.string().min(1, "Description is required"),
-  amount: z.number().positive("Amount must be a positive number"),
-  date: z.coerce.date().refine(Boolean, {
-    message: "Date is required",
-  }),
-  categoryId: z.string().uuid("Invalid category ID"),
-  type: z.enum(transactionTypes),
-  
+export const monthQuerySchema = z.object({
+  month: z.coerce.number().int().min(1).max(12),
+  year: z.coerce.number().int().min(2000).max(2100),
 });
 
+const transactionFieldsSchema = z.object({
+  description: z.string().min(1, "Description is required"),
+  amount: z.number().positive("Amount must be a positive number"),
+  date: z.union([z.string(), z.number(), z.date()]).pipe(z.coerce.date()),
+  categoryId: z.string().uuid("Invalid category ID"),
+  paymentMethod: z.enum(PaymentMethod),
+  status: z.enum(TransactionStatus),
+  dueDate: z.coerce.date().nullable().optional(),
+  creditCardId: z.string().uuid().nullable().optional(),
+  bankAccountId: bankAccountIdSchema.nullable().optional(),
+});
+
+export const createTransactionsSchema = transactionFieldsSchema.extend({
+  type: z.enum(TransactionType),
+  paymentMethod: transactionFieldsSchema.shape.paymentMethod.default("pix"),
+  status: transactionFieldsSchema.shape.status.default("paid"),
+  installments: z.number().int().min(1).max(24).default(1),
+  repeatMonths: z.number().int().min(1).max(24).default(1),
+});
+
+export const updateTransactionSchema = transactionFieldsSchema.partial()
+  .refine(data => Object.keys(data).length > 0, { message: "Provide at least one field to update" });
+
 export const getTransactionsSchema = z.object({
-    month: z.number().optional(),
-    year: z.number().optional(),
-    type: z.enum(transactionTypes).refine(
-    (val) => transactionTypes.includes(val),
-    { message: "Invalid transaction type" }
-  ).optional(),
-  categoryId: z.string().uuid("Invalid category ID").optional()
+    ...monthQuerySchema.partial().shape,
+    type: z.enum(TransactionType).optional(),
+    categoryId: z.string().uuid("Invalid category ID").optional(),
+    status: z.enum(TransactionStatus).optional(),
+    creditCardId: z.string().uuid().optional(),
+    bankAccountId: bankAccountIdSchema.optional(),
 
 })
 
-export const getTransactionsSummarySchema = z.object({
-    month: z.number({message: "Month is required"}),
-    year: z.number({message: "Year is required"}),
-});
+export const getTransactionsSummarySchema = monthQuerySchema;
 
-export const getHistoricalTransactionsSchema = z.object({
-  month: z.coerce.number().min(1).max(12),
-  year: z.coerce.number().min(2000).max(2100),
-  months: z.coerce.number().min(1).max(12).optional(),
+export const getHistoricalTransactionsSchema = monthQuerySchema.extend({
+  months: z.coerce.number().int().min(1).max(12).optional(),
 });
 
 export const deleteTransactionSchema = z.object({
