@@ -10,7 +10,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mongodb"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -20,7 +20,7 @@ enum TransactionType {
 }
 
 model Category {
-  id        String          @id @default(auto()) @map("_id") @db.ObjectId
+  id        String          @id @default(uuid())
   name      String
   color     String
   type      TransactionType
@@ -33,7 +33,7 @@ model Category {
 }
 
 model Transaction {
-  id          String          @id @default(auto()) @map("_id") @db.ObjectId
+  id          String          @id @default(uuid())
   description String
   amount      Float
   date        DateTime
@@ -42,7 +42,7 @@ model Transaction {
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
 
-  categoryId String   @db.ObjectId
+  categoryId String
   category   Category @relation(fields: [categoryId], references: [id])
 
   @@index([userId, date])

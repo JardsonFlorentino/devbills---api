@@ -50,7 +50,7 @@ Ela foi construída com foco em boas práticas de API moderna:
 - TypeScript – Tipagem estática
 - Fastify – Framework HTTP de alta performance
 - Prisma ORM – Acesso ao banco relacional
-- PostgreSQL (ou outro banco configurado via DATABASE_URL)
+- PostgreSQL no Neon (configurado via `DATABASE_URL`)
 - Firebase Admin SDK – Autenticação de usuários
 - Zod – Validação de schemas (query/body)
 - Dayjs (+ UTC) – Manipulação de datas
@@ -61,7 +61,7 @@ Ela foi construída com foco em boas práticas de API moderna:
 Pré-requisitos
 
 - Node.js 18+
-- Banco de dados (ex.: PostgreSQL)
+- Banco PostgreSQL no Neon
 - Conta Firebase (para gerar credenciais e usar no .env)
 
 Passos
@@ -83,16 +83,14 @@ npx prisma generate
 # Criar arquivo de ambiente
 cp .env.example .env
 # Edite o .env com:
-# DATABASE_URL=...
+# DATABASE_URL=postgresql://... (URL do Neon com sslmode=require)
 # FIREBASE_PROJECT_ID=...
 # FIREBASE_CLIENT_EMAIL=...
 # FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
 # PORT=3333 (se quiser)
 
-# Rodar migrações do banco
-npx prisma migrate dev
-# ou, em produção:
-# npx prisma migrate deploy
+# Sincronizar o schema com o banco Neon
+npx prisma db push
 
 # Iniciar servidor em desenvolvimento
 npm run dev

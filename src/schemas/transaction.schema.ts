@@ -1,8 +1,5 @@
 import { z } from "zod";
-import { ObjectId } from "mongodb";
 import { TransactionType } from "../generated/prisma/client";
-
-const isValidObjectId = (id: string): boolean => ObjectId.isValid(id);
 
 const transactionTypes = Object.values(TransactionType) as [string, string];
 
@@ -12,7 +9,7 @@ export const createTransactionsSchema = z.object({
   date: z.coerce.date().refine(Boolean, {
     message: "Date is required",
   }),
-  categoryId: z.string().refine(isValidObjectId, { message: "Invalid category ID" }),
+  categoryId: z.string().uuid("Invalid category ID"),
   type: z.enum(transactionTypes),
   
 });
@@ -24,7 +21,7 @@ export const getTransactionsSchema = z.object({
     (val) => transactionTypes.includes(val),
     { message: "Invalid transaction type" }
   ).optional(),
-  categoryId: z.string().refine(isValidObjectId, { message: "Invalid category ID" }).optional()
+  categoryId: z.string().uuid("Invalid category ID").optional()
 
 })
 
@@ -40,7 +37,7 @@ export const getHistoricalTransactionsSchema = z.object({
 });
 
 export const deleteTransactionSchema = z.object({
-  id: z.string().refine(isValidObjectId, { message: "Invalid transaction ID" }),
+  id: z.string().uuid("Invalid transaction ID"),
 });
 
 export type GetHistoricalTransactionsQuery = z.infer<typeof getHistoricalTransactionsSchema>;

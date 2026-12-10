@@ -9,6 +9,18 @@ const PORT = Number(env.PORT) || 3001; // Converte para número!
 
 initializeFirebaseAdmin();
 
+const shutdown = async () => {
+  try {
+    await app.close();
+  } catch (err) {
+    console.error("❌ Erro ao encerrar servidor:", err);
+    process.exitCode = 1;
+  }
+};
+
+process.once("SIGINT", shutdown);
+process.once("SIGTERM", shutdown);
+
 const startServer = async () => {
   try {
     await prismaConnect();
@@ -22,6 +34,7 @@ const startServer = async () => {
     console.log(`🚀 Servidor rodando em 0.0.0.0:${PORT}`);
   } catch (err) {
     console.error("❌ Erro ao iniciar servidor:", err);
+    await shutdown();
     process.exit(1);
   }
 };

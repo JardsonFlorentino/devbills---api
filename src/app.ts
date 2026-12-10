@@ -2,11 +2,16 @@
 import Fastify from "fastify";
 import routes from "./routes";
 import { env } from "./config/env";
+import { prismaDisconnect } from "./config/prisma";
 
 const app = Fastify({
   logger: {
     level: env.NODE_ENV === "dev" ? "info" : "error",
   },
+});
+
+app.addHook("onClose", async () => {
+  await prismaDisconnect();
 });
 
 // Origens permitidas
