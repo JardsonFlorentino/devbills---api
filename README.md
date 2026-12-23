@@ -1,14 +1,16 @@
-## 💰 ControleJá - API (Backend)
-API RESTful para gerenciamento de finanças pessoais, responsável por todas as regras de negócio e persistência de dados do ControleJá.
-Fornece endpoints para transações, categorias, resumos mensais e histórico financeiro.
+## 💰 ControleFin - API (Backend)
+
+![CI](https://github.com/JardsonFlorentino/controlefin-api/actions/workflows/ci.yml/badge.svg)
+
+API RESTful para gerenciamento de finanças pessoais e de pequenos negócios, responsável por todas as regras de negócio e persistência de dados do **ControleFin**.
+Fornece endpoints para transações, contas bancárias, cartões de crédito, transferências, recorrências, categorias, resumos mensais e histórico financeiro.
 
 ## 🌐 Projeto
-- 🔗 Frontend:[ https://github.com/JardsonFlorentino/devbills---interface](https://github.com/JardsonFlorentino/controleja-interface)
-- 🔗 Backend: [https://github.com/JardsonFlorentino/devbills---api/](https://github.com/JardsonFlorentino/controleja-api)
-- 🔗 Aplicação online: [https://controleja.jardsonflorentino.com.br/](https://controleja.jardsonflorentino.com.br/)
+- 🔗 Front-end: [https://github.com/JardsonFlorentino/controlefin-interface](https://github.com/JardsonFlorentino/controlefin-interface)
+- 🔗 Back-end: [https://github.com/JardsonFlorentino/controlefin-api](https://github.com/JardsonFlorentino/controlefin-api)
+- 🔗 Aplicação online: [https://controlefin.jardsonflorentino.com.br/](https://controlefin.jardsonflorentino.com.br/)
 
-A ControleJá API é o backend de uma aplicação full stack de controle financeiro, desenvolvida como parte do curso Full Stack do DevClub.
-Ela foi construída com foco em boas práticas de API moderna:
+A **ControleFin API** é o back-end de uma aplicação full stack de controle financeiro projetada com foco em boas práticas de API moderna:
 
 - Servidor HTTP performático com Fastify
 - Acesso a banco de dados com Prisma ORM
@@ -106,8 +108,8 @@ Passos
 ```bash
 
 # Clonar o repositório da API
-git clone https://github.com/SEU_USUARIO/controleja-api.git
-cd controleja-api
+git clone https://github.com/JardsonFlorentino/controlefin-api.git
+cd controlefin-api
 
 # Instalar dependências
 npm install
